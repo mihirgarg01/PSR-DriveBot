@@ -1,0 +1,31 @@
+{
+  "name": "psr-drivebot",
+  "version": "1.0.0",
+  "description": "Discord bot that watches PSR Shared Drives for external shares",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "deploy-commands": "tsx src/deploy-commands.ts",
+    "check-google": "tsx src/scripts/check-google.ts"
+  },
+  "type": "module",
+  "dependencies": {
+    "@seald-io/nedb": "^4.1.2",
+    "discord.js": "^14.28.1",
+    "dotenv": "^18.0.10",
+    "googleapis": "^190.0.0",
+    "p-limit": "^7.3.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

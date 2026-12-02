@@ -1,0 +1,22 @@
+{
+  "guildId": "849017676197134368",
+  "driveLogsChannelId": "1570922017094369291",
+  "domain": "purduesolar.org",
+  "impersonateUser": "secretary@purduesolar.org",
+  "sharedDrives": [
+    { "name": "Purdue Solar Racing", "id": "0AKxDeNG8SvqIUk9PVA" },
+    { "name": "Purdue Solar Racing - Leadership", "id": "0AN0yHnBjXP5QUk9PVA" }
+  ],
+  "allowedGroups": [
+    "general@purduesolar.org",
+    "leadership@purduesolar.org",
+    "opsrestricted@purduesolar.org",
+    "temporary@purduesolar.org",
+    "alumni@purduesolar.org",
+    "vip@purduesolar.org"
+  ],
+  "generalGroup": "general@purduesolar.org",
+  "temporaryGroup": "temporary@purduesolar.org",
+  "managerRoleIds": [],
+  "pollIntervalMinutes": 1
+}
