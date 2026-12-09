@@ -5,9 +5,14 @@ import { getLogChannel } from './discord/alert.js';
 import { handleButton } from './discord/buttons.js';
 import * as addCommand from './discord/commands/add.js';
 import * as auditCommand from './discord/commands/audit.js';
+import { help, info, ping } from './discord/commands/general.js';
 import { startWatcher } from './watcher.js';
 
 await openDb();
+
+const commands = new Map(
+  [auditCommand, addCommand, ping, info, help].map((c) => [c.data.name, c.execute] as const),
+);
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 
@@ -24,10 +29,8 @@ client.once(Events.ClientReady, async (c) => {
 client.on(Events.InteractionCreate, async (interaction) => {
   try {
     if (interaction.guildId && interaction.guildId !== config.guildId) return;
-    if (interaction.isChatInputCommand() && interaction.commandName === auditCommand.data.name) {
-      await auditCommand.execute(interaction);
-    } else if (interaction.isChatInputCommand() && interaction.commandName === addCommand.data.name) {
-      await addCommand.execute(interaction);
+    if (interaction.isChatInputCommand()) {
+      await commands.get(interaction.commandName)?.(interaction);
     } else if (interaction.isButton()) {
       await handleButton(interaction);
     }

@@ -45,7 +45,7 @@ The setup can take a few minutes to propagate. Then run `npm run check-google`. 
 npm install
 cp .env.template .env        # then fill it in
 npm run check-google         # verify Google access
-npm run deploy-commands      # register /audit and /add (re-run only when commands change)
+npm run deploy-commands      # register the slash commands (re-run only when commands change)
 npm run dev                  # run with auto-reload
 # production:
 npm run build && npm start
@@ -103,7 +103,7 @@ src/
   discord/alert.ts         alert embed + buttons
   discord/buttons.ts       button click handling
   discord/permissions.ts   who may use /audit + buttons
-  discord/commands/        /audit definition + handler
+  discord/commands/        slash command definitions + handlers
   deploy-commands.ts       registers slash commands
   scripts/check-google.ts  Google setup sanity check
 ```

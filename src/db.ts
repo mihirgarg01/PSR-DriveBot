@@ -155,6 +155,11 @@ export async function findOpenAlert(fileId: string, targetEmail: string): Promis
   return db.alerts.findOneAsync({ fileId, targetEmail, status: { $in: ['open', 'pending'] } });
 }
 
+/** Number of alerts still waiting for someone to act on them. */
+export async function countOpenAlerts(): Promise<number> {
+  return db.alerts.countAsync({ status: { $in: ['open', 'pending'] } });
+}
+
 // ---- action log ----
 
 export async function logAction(entry: Omit<ActionLogDoc, '_id' | 'at'>): Promise<void> {

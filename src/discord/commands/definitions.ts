@@ -18,4 +18,19 @@ export const addCommand = new SlashCommandBuilder()
     option.setName('email').setDescription('The email address of the user to add').setRequired(true),
   );
 
-export const allCommands = [auditCommand, addCommand];
+export const pingCommand = new SlashCommandBuilder()
+  .setName('ping')
+  .setDescription('Check that the bot is online and see its latency')
+  .setContexts(InteractionContextType.Guild);
+
+export const infoCommand = new SlashCommandBuilder()
+  .setName('info')
+  .setDescription('Show bot status: watched drives, uptime and open alerts')
+  .setContexts(InteractionContextType.Guild);
+
+export const helpCommand = new SlashCommandBuilder()
+  .setName('help')
+  .setDescription('List the bot\'s commands and what they do')
+  .setContexts(InteractionContextType.Guild);
+
+export const allCommands = [auditCommand, addCommand, pingCommand, infoCommand, helpCommand];
