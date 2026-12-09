@@ -1,0 +1,11 @@
+node_modules
+dist
+data
+secrets
+.env
+.git
+.github
+*.pdf
+README.md
+Dockerfile
+.dockerignore

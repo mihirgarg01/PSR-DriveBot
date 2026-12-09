@@ -8,7 +8,9 @@ A Discord bot that watches PSR's Shared Drives ("Purdue Solar Racing" and "Purdu
   - 🔴 **Revoke access**: removes the direct share
 - **`/audit`** scans every item in both drives. It flags direct shares to external users, groups not in `allowedGroups`, "anyone with the link" shares, and other-domain shares. Each finding is posted with the same buttons, and a CSV is attached.
 
-`/audit` and the buttons work for anyone with **Manage Server** (or Administrator), or a role listed in `managerRoleIds`.
+- **`/add email:<address>`** asks whether the person completed safety training. **Yes** adds them to `general@purduesolar.org`, **No** adds them to `temporary@purduesolar.org`. The result is posted to the drive-logs channel.
+
+`/audit`, `/add` and the buttons work for anyone with **Manage Server** (or Administrator), or a role listed in `managerRoleIds`.
 
 ## Setup
 
@@ -43,7 +45,7 @@ The setup can take a few minutes to propagate. Then run `npm run check-google`. 
 npm install
 cp .env.template .env        # then fill it in
 npm run check-google         # verify Google access
-npm run deploy-commands      # register /audit (re-run only when commands change)
+npm run deploy-commands      # register /audit and /add (re-run only when commands change)
 npm run dev                  # run with auto-reload
 # production:
 npm run build && npm start

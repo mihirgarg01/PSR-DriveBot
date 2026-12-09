@@ -3,6 +3,7 @@ import { config, env } from './config.js';
 import { openDb } from './db.js';
 import { getLogChannel } from './discord/alert.js';
 import { handleButton } from './discord/buttons.js';
+import * as addCommand from './discord/commands/add.js';
 import * as auditCommand from './discord/commands/audit.js';
 import { startWatcher } from './watcher.js';
 
@@ -25,6 +26,8 @@ client.on(Events.InteractionCreate, async (interaction) => {
     if (interaction.guildId && interaction.guildId !== config.guildId) return;
     if (interaction.isChatInputCommand() && interaction.commandName === auditCommand.data.name) {
       await auditCommand.execute(interaction);
+    } else if (interaction.isChatInputCommand() && interaction.commandName === addCommand.data.name) {
+      await addCommand.execute(interaction);
     } else if (interaction.isButton()) {
       await handleButton(interaction);
     }
