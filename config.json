@@ -1,6 +1,8 @@
 {
-  "guildId": "849017676197134368",
-  "driveLogsChannelId": "1570922017094369291",
+  "guildId": "748332551151681556",
+  "TESTINGguildId": "849017676197134368",
+  "driveLogsChannelId": "1580054523798364251",
+  "TESTINGdriveLogsChannelId": "1570922017094369291",
   "domain": "purduesolar.org",
   "impersonateUser": "secretary@purduesolar.org",
   "sharedDrives": [
@@ -17,6 +19,6 @@
   ],
   "generalGroup": "general@purduesolar.org",
   "temporaryGroup": "temporary@purduesolar.org",
-  "managerRoleIds": [],
+  "managerRoleIds": [748334400642613249, 1278446159127642297, 1278447071732433029, 748334366098325554, 1051879846415962173, 1051880099596738701, 1102277976810332201],
   "pollIntervalMinutes": 1
 }
