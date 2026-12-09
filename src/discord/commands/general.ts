@@ -1,7 +1,6 @@
-import { EmbedBuilder, MessageFlags, type ChatInputCommandInteraction } from 'discord.js';
+import { EmbedBuilder, type ChatInputCommandInteraction } from 'discord.js';
 import { config } from '../../config.js';
 import { countOpenAlerts, getCursor } from '../../db.js';
-import { canManage } from '../permissions.js';
 import { addCommand, auditCommand, helpCommand, infoCommand, pingCommand } from './definitions.js';
 
 const startedAt = Date.now();
@@ -10,7 +9,7 @@ export const ping = {
   data: pingCommand,
   async execute(interaction: ChatInputCommandInteraction): Promise<void> {
     const sent = Date.now();
-    await interaction.reply({ content: '🏓 Pinging...', flags: MessageFlags.Ephemeral });
+    await interaction.reply({ content: '🏓 Pinging...' });
     const roundTrip = Date.now() - sent;
     const ws = interaction.client.ws.ping;
     await interaction.editReply(
@@ -46,7 +45,7 @@ export const info = {
       )
       .setTimestamp();
 
-    await interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
+    await interaction.reply({ embeds: [embed] });
   },
 };
 
@@ -61,7 +60,6 @@ const COMMANDS: { name: string; description: string; managersOnly?: boolean }[] 
 export const help = {
   data: helpCommand,
   async execute(interaction: ChatInputCommandInteraction): Promise<void> {
-    const isManager = canManage(interaction);
     const lines = COMMANDS.map(
       (c) => `**/${c.name}**${c.managersOnly ? ' 🔒' : ''}\n${c.description}`,
     );
@@ -70,12 +68,8 @@ export const help = {
       .setTitle('DriveBot commands')
       .setColor(0x3498db)
       .setDescription(lines.join('\n\n'))
-      .setFooter({
-        text: isManager
-          ? '🔒 = leads/directors only. You have access to all commands.'
-          : '🔒 = leads/directors only. Ask your lead or director if you need one of these.',
-      });
+      .setFooter({ text: '🔒 = leads/directors only. Ask your lead or director if you need one of these.' });
 
-    await interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
+    await interaction.reply({ embeds: [embed] });
   },
 };
